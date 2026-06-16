@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Month Days Checker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #fc5c65 0%, #fd9644 25%, #fed330 50%, #26de81 75%, #20bf6b 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .calendar-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .header-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -2px;
+        }
+
+        .header-section p {
+            font-size: 1.1em;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 16px 20px;
+            font-size: 1em;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #fc5c65;
+            box-shadow: 0 0 20px rgba(252, 92, 101, 0.2);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #bbb;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 1em;
+            font-weight: 700;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #fc5c65 0%, #fd9644 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(252, 92, 101, 0.3);
+        }
+
+        .btn-check:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(252, 92, 101, 0.4);
+        }
+
+        .btn-check:active {
+            transform: translateY(-1px);
+        }
+
+        .result {
+            display: none;
+            text-align: center;
+            margin-top: 40px;
+            animation: popIn 0.5s ease;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .month-display {
+            font-size: 3em;
+            font-weight: 800;
+            color: #fc5c65;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .days-display {
+            font-size: 2.2em;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .days-display .number {
+            color: #fd9644;
+            font-weight: 900;
+        }
+
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+            font-size: 0.9em;
+            padding: 12px 24px;
+            margin-top: 20px;
+        }
+
+        .btn-reset:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .months-hint {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .months-hint strong {
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .header-section h1 {
+                font-size: 2.5em;
+            }
+
+            .card {
+                padding: 35px 25px;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+            }
+
+            .month-display {
+                font-size: 2.2em;
+            }
+
+            .days-display {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header-section">
+            <div class="calendar-emoji">📆</div>
+            <h1>MONTH DAYS</h1>
+            <p>FIND HOW MANY DAYS IN ANY MONTH</p>
+        </div>
+
+        <div class="card">
+            <div class="input-group">
+                <label>Which month do you want to check?</label>
+                <div class="input-wrapper">
+                    <input type="text" id="monthInput" placeholder="Type a month name...">
+                    <button class="btn btn-check" onclick="checkDays()">CHECK</button>
+                </div>
+            </div>
+
+            <div class="months-hint">
+                <strong>Tip:</strong> Type any month name like January, MARCH, february, or DeCeMbEr
+            </div>
+
+            <div class="result" id="result">
+                <div class="month-display" id="monthOutput">-</div>
+                <div class="days-display">has <span class="number" id="daysOutput">0</span> days</div>
+                <button class="btn btn-reset" onclick="resetCheck()">CHECK ANOTHER</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let monthData = {
+            'january': 31,
+            'february': 28,
+            'march': 31,
+            'april': 30,
+            'may': 31,
+            'june': 30,
+            'july': 31,
+            'august': 31,
+            'september': 30,
+            'october': 31,
+            'november': 30,
+            'december': 31
+        };
+
+        function checkDays() {
+            let input = document.getElementById('monthInput').value.trim();
+
+            if (input === '') {
+                alert('Please enter a month name!');
+                return;
+            }
+
+            let monthLower = input.toLowerCase();
+
+            if (!(monthLower in monthData)) {
+                alert('That is not a valid month! Please try again.');
+                return;
+            }
+
+            let days = monthData[monthLower];
+            let titleCase = monthLower.charAt(0).toUpperCase() + monthLower.slice(1);
+
+            document.getElementById('monthOutput').textContent = titleCase;
+            document.getElementById('daysOutput').textContent = days;
+            document.getElementById('result').classList.add('show');
+        }
+
+        function resetCheck() {
+            document.getElementById('monthInput').value = '';
+            document.getElementById('result').classList.remove('show');
+            document.getElementById('monthInput').focus();
+        }
+    </script>
+</body>
+</html>
